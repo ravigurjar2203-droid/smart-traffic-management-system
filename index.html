@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Traffic Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span>🚦</span>
+                <h2>SmartTraffic</h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#analytics" class="nav-link">Traffic Analytics</a>
+                <a href="#monitoring" class="nav-link">Traffic Signals</a>
+                <a href="#density" class="nav-link">Traffic Density</a>
+                <a href="#routes" class="nav-link">Smart Routes</a>
+                <a href="#emergency" class="nav-link">Emergency Mode</a>
+                <a href="#history" class="nav-link">Activity History</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                System Online
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Traffic Dashboard</h1>
+                    <p>Smart Traffic and Emergency Vehicle Management</p>
+                </div>
+
+                <div class="system-status">
+                    <span class="online-dot"></span>
+                    System Online
+                </div>
+
+            </header>
+
+
+            <!-- MAIN STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Roads</p>
+                    <h2>4</h2>
+                    <span>Four-way intersection</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active Signals</p>
+                    <h2 id="active-signals">4</h2>
+                    <span>Traffic signal units</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Congested Roads</p>
+                    <h2 id="congested-roads">1</h2>
+                    <span>High traffic density</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Emergency Alerts</p>
+                    <h2 id="emergency-alerts">0</h2>
+                    <span>Emergency requests</span>
+                </div>
+
+            </section>
+
+
+            <!-- LESSON 10: TRAFFIC ANALYTICS -->
+            <section class="panel" id="analytics">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Traffic Analytics Dashboard</h2>
+                        <p>Real-time traffic statistics and performance monitoring</p>
+                    </div>
+
+                    <span class="analytics-label">CHART.JS ANALYTICS</span>
+                </div>
+
+
+                <!-- ANALYTICS SUMMARY CARDS -->
+                <div class="analytics-stats">
+
+                    <div class="analytics-card">
+                        <p>Total Vehicles</p>
+                        <h2 id="analytics-total">44</h2>
+                        <span>Across all four roads</span>
+                    </div>
+
+                    <div class="analytics-card">
+                        <p>Busiest Road</p>
+                        <h2 id="analytics-busiest">East</h2>
+                        <span id="analytics-busiest-count">20 vehicles</span>
+                    </div>
+
+                    <div class="analytics-card">
+                        <p>Least Congested</p>
+                        <h2 id="analytics-least">North</h2>
+                        <span id="analytics-least-count">4 vehicles</span>
+                    </div>
+
+                    <div class="analytics-card">
+                        <p>Average Traffic</p>
+                        <h2 id="analytics-average">11</h2>
+                        <span>Vehicles per road</span>
+                    </div>
+
+                </div>
+
+
+                <!-- CHARTS -->
+                <div class="charts-grid">
+
+                    <div class="chart-card">
+
+                        <div class="chart-heading">
+                            <h3>Live Traffic Trends</h3>
+                            <p>Vehicle count changes over time</p>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="traffic-trend-chart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-card">
+
+                        <div class="chart-heading">
+                            <h3>Road Traffic Comparison</h3>
+                            <p>Current vehicle count on each road</p>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="traffic-comparison-chart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="analytics-note">
+                    Charts use simulated traffic readings generated by this application.
+                    They do not represent real-world sensor data.
+                </p>
+
+            </section>
+
+
+            <!-- TRAFFIC MONITORING -->
+            <section class="panel" id="monitoring">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Traffic Monitoring</h2>
+                        <p>Live four-way intersection simulation</p>
+                    </div>
+
+                    <span class="live-label">● LIVE SIMULATION</span>
+                </div>
+
+
+                <!-- INTERSECTION -->
+                <div class="intersection">
+
+                    <div class="road road-horizontal"></div>
+                    <div class="road road-vertical"></div>
+
+                    <span class="road-label north">NORTH</span>
+                    <span class="road-label south">SOUTH</span>
+                    <span class="road-label east">EAST</span>
+                    <span class="road-label west">WEST</span>
+
+
+                    <!-- NORTH SIGNAL -->
+                    <div class="traffic-signal signal-north">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+
+
+                    <!-- SOUTH SIGNAL -->
+                    <div class="traffic-signal signal-south">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+
+
+                    <!-- EAST SIGNAL -->
+                    <div class="traffic-signal signal-east">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+
+
+                    <!-- WEST SIGNAL -->
+                    <div class="traffic-signal signal-west">
+                        <span class="light red"></span>
+                        <span class="light yellow"></span>
+                        <span class="light green"></span>
+                    </div>
+
+
+                    <!-- VEHICLES -->
+                    <span class="vehicle vehicle-north">🚗</span>
+                    <span class="vehicle vehicle-south">🚙</span>
+                    <span class="vehicle vehicle-east">🚕</span>
+                    <span class="vehicle vehicle-west">🚗</span>
+
+
+                    <div class="intersection-center">
+                        JUNCTION
+                    </div>
+
+                </div>
+
+
+                <!-- SIGNAL CONTROL -->
+                <div class="signal-control-panel">
+
+                    <h3>Automatic Signal Control</h3>
+
+                    <div class="signal-info">
+
+                        <h3 id="current-phase">System Stopped</h3>
+
+                        <p>Next signal change in</p>
+
+                        <h1 id="countdown">--</h1>
+
+                        <p id="signal-message">
+                            Press Start to begin traffic control.
+                        </p>
+
+                    </div>
+
+                    <div class="control-buttons">
+
+                        <button id="start-btn" class="btn btn-start">
+                            Start Traffic
+                        </button>
+
+                        <button id="pause-btn" class="btn btn-pause">
+                            Pause
+                        </button>
+
+                        <button id="reset-btn" class="btn btn-reset">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRAFFIC DENSITY -->
+            <section class="panel" id="density">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Traffic Density Monitoring</h2>
+                        <p>Simulate the number of vehicles on each road</p>
+                    </div>
+                </div>
+
+
+                <div class="density-grid">
+
+                    <div class="density-card">
+                        <h3>North Road</h3>
+
+                        <input type="number"
+                               id="north-count"
+                               min="0"
+                               max="100"
+                               value="4">
+
+                        <p id="north-density" class="low">LOW</p>
+                    </div>
+
+
+                    <div class="density-card">
+                        <h3>South Road</h3>
+
+                        <input type="number"
+                               id="south-count"
+                               min="0"
+                               max="100"
+                               value="8">
+
+                        <p id="south-density" class="medium">MEDIUM</p>
+                    </div>
+
+
+                    <div class="density-card">
+                        <h3>East Road</h3>
+
+                        <input type="number"
+                               id="east-count"
+                               min="0"
+                               max="100"
+                               value="20">
+
+                        <p id="east-density" class="high">HIGH</p>
+                    </div>
+
+
+                    <div class="density-card">
+                        <h3>West Road</h3>
+
+                        <input type="number"
+                               id="west-count"
+                               min="0"
+                               max="100"
+                               value="12">
+
+                        <p id="west-density" class="medium">MEDIUM</p>
+                    </div>
+
+                </div>
+
+
+                <button id="update-density" class="btn btn-primary">
+                    Update Traffic Density
+                </button>
+
+
+                <div class="density-result">
+
+                    <h3>Traffic Analysis</h3>
+
+                    <p id="density-result">
+                        East road has the highest traffic.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SMART ROUTE MANAGEMENT -->
+            <section class="panel" id="routes">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Smart Route Management</h2>
+                        <p>Find the least-congested direction using current traffic counts</p>
+                    </div>
+
+                    <span class="route-label">ROUTE ASSISTANCE</span>
+                </div>
+
+
+                <div class="route-summary">
+
+                    <div>
+                        <p class="route-eyebrow">RECOMMENDED DIRECTION</p>
+
+                        <h3 id="recommended-route">North</h3>
+
+                        <p id="route-reason">
+                            North has the lowest traffic count.
+                        </p>
+                    </div>
+
+                    <div class="route-count-box">
+                        <strong id="recommended-count">4</strong>
+                        <span>vehicles</span>
+                    </div>
+
+                </div>
+
+
+                <div class="route-comparison">
+
+                    <h3>Traffic on Each Direction</h3>
+
+                    <div id="route-list" class="route-list"></div>
+
+                </div>
+
+
+                <p class="route-note">
+                    This is a classroom simulation based on the vehicle counts entered above.
+                    It does not use GPS, live maps, or real-time road sensors.
+                </p>
+
+            </section>
+
+
+            <!-- EMERGENCY MANAGEMENT -->
+            <section class="panel" id="emergency">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Emergency Vehicle Management</h2>
+                        <p>Emergency vehicle signal priority system</p>
+                    </div>
+
+                    <span class="emergency-label">EMERGENCY MODULE</span>
+                </div>
+
+
+                <div class="emergency-controls">
+
+                    <div class="form-group">
+
+                        <label for="emergency-type">
+                            Emergency Vehicle
+                        </label>
+
+                        <select id="emergency-type">
+
+                            <option value="Ambulance">Ambulance</option>
+                            <option value="Fire Brigade">Fire Brigade</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="emergency-direction">
+                            Vehicle Direction
+                        </label>
+
+                        <select id="emergency-direction">
+
+                            <option value="north">North</option>
+                            <option value="south">South</option>
+                            <option value="east">East</option>
+                            <option value="west">West</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button id="emergency-btn" class="btn btn-emergency">
+                    Activate Emergency
+                </button>
+
+
+                <div class="emergency-status">
+
+                    <h3>Emergency Status</h3>
+
+                    <p id="emergency-message">
+                        No active emergency.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACTIVITY HISTORY -->
+            <section class="panel" id="history">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Activity History</h2>
+                        <p>Recent system activities</p>
+                    </div>
+                </div>
+
+                <div id="activity-list" class="activity-list">
+
+                    <p class="empty-history">
+                        No activities recorded yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                Smart Traffic Management System | College Minor Project
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- Project JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
